@@ -1,0 +1,28 @@
+# Micro-interactions Demo
+
+A tappable demo page of 16 website micro-interactions, styled in Scanista's cloud/sky blue with navy and yellow.
+
+Each animation is labeled with where a local business would use it — booking confirmations, form feedback, reviews and social proof, menus and browsing.
+
+## Demos included
+
+- Tilt card
+- Number pop-in
+- Text swap
+- Confetti burst
+- Gooey plus reveal
+- Icon swap
+- Success checkmark
+- Avatar group
+- Card stack
+- Error shake
+- Skeleton loader
+- Shimmer text
+- Dropdown morph
+- Toast popup
+- Like button
+- Checkbox check
+
+Example counts and menu items on the page are examples only.
+
+Built by Brittany Campa / Scanista.
