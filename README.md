@@ -26,3 +26,6 @@ Each animation is labeled with where a local business would use it — booking c
 Example counts and menu items on the page are examples only.
 
 Built by Brittany Campa / Scanista.
+
+## Holiday theme (temporary)
+The page currently wears a semi-Christmas theme for the holiday season (snowfall, garland lights, holiday accents) as one clearly marked, removable layer on top of the regular cloud/yellow Scanista design. It comes off after Christmas (scheduled Dec 26, 2026) and the page returns to the regular UI.

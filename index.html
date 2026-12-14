@@ -288,6 +288,230 @@
   .check-row .price{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:800}
   .checks-note{margin:0;font-weight:700;color:var(--muted);font-size:.92rem}
 
+  /* ---------- featured: QR + booking (17, 18) ---------- */
+  .featured{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:26px}
+  @media(min-width:900px){.featured{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}}
+  .featured[hidden]{display:none}
+  .new-badge{flex:none;background:var(--green);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.07em;padding:5px 10px;border-radius:999px;margin-top:5px}
+  .feat-stage{min-height:0;flex:1}
+  .example-tag{display:inline-block;background:var(--sky-2);border:1px solid var(--line);color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:2px;margin-left:6px}
+
+  /* 17 QR scan */
+  .qr-wrap{position:relative;width:min(252px,74vw);background:#fff;border-radius:20px;padding:16px;box-shadow:0 16px 32px rgba(13,38,68,.18)}
+  .qr-wrap svg{display:block;width:100%;height:auto}
+  .qr-badge{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);background:var(--yellow);border-radius:26%;box-shadow:0 0 0 6px #fff;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;color:var(--navy)}
+  .qr-corner{position:absolute;width:30px;height:30px;border:4px solid var(--navy);pointer-events:none;animation:qrPulse 2.2s ease-in-out infinite}
+  .qr-corner.tl{left:-11px;top:-11px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+  .qr-corner.tr{right:-11px;top:-11px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+  .qr-corner.bl{left:-11px;bottom:-11px;border-right:0;border-top:0;border-radius:0 0 0 14px}
+  .qr-corner.br{right:-11px;bottom:-11px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+  @keyframes qrPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .qr-scan-label{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.18rem;margin:2px 0 0}
+  .qr-url{margin:0;font-weight:700;color:var(--muted);font-size:.9rem;word-break:break-all}
+  .qr-url a{color:var(--navy-2)}
+  .qr-steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0;padding:0;list-style:none}
+  .qr-steps li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.86rem}
+  .qr-steps b{background:var(--yellow);border-radius:999px;padding:0 7px;margin-right:5px}
+
+  /* 18 booking flow */
+  .bk-stage{align-items:stretch;text-align:left;justify-content:flex-start}
+  .bk-biz{display:flex;align-items:center;gap:11px}
+  .bk-biz .bk-avatar{flex:none;width:44px;height:44px;border-radius:14px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem}
+  .bk-biz strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.08rem;line-height:1.15}
+  .bk-biz small{color:var(--muted);font-weight:600}
+  .bk-progress{margin-top:2px}
+  .bk-track{height:9px;border-radius:999px;background:rgba(13,38,68,.12);overflow:hidden}
+  .bk-fill{height:100%;width:25%;border-radius:999px;background:linear-gradient(90deg,var(--sky-3),var(--yellow));transition:width .5s cubic-bezier(.2,1.2,.4,1)}
+  .bk-labels{display:flex;justify-content:space-between;margin-top:7px;font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6d8aa8}
+  .bk-labels span.on{color:var(--navy)}
+  .bk-step{display:none}
+  .bk-step.active{display:block;animation:bkIn .4s cubic-bezier(.2,1.25,.4,1) both}
+  .bk-step.active.back{animation-name:bkInBack}
+  @keyframes bkIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+  @keyframes bkInBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+  .bk-q{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.12rem;margin:4px 0 12px}
+  .bk-opts{display:grid;gap:9px}
+  .bk-opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:2px solid rgba(13,38,68,.15);border-radius:16px;padding:12px 15px;font-weight:700;transition:border-color .18s,background .18s,transform .15s}
+  .bk-opt:active{transform:scale(.985)}
+  .bk-opt small{display:block;color:var(--muted);font-weight:600;font-size:.84rem;margin-top:1px}
+  .bk-opt .bk-price{margin-left:auto;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;white-space:nowrap}
+  .bk-opt .bk-check{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid rgba(13,38,68,.28);display:grid;place-items:center;color:transparent;transition:background .18s,border-color .18s,color .18s,transform .25s cubic-bezier(.2,1.8,.4,1)}
+  .bk-opt[aria-checked="true"]{border-color:var(--navy);background:#fffbe0}
+  .bk-opt[aria-checked="true"] .bk-check{background:var(--yellow);border-color:var(--yellow);color:var(--navy);transform:scale(1.1)}
+  .bk-days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .bk-day{flex:1 1 58px;background:#fff;border:2px solid rgba(13,38,68,.15);border-radius:14px;padding:9px 4px;font-weight:800;text-align:center;line-height:1.2;transition:border-color .18s,background .18s}
+  .bk-day small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .bk-day[aria-checked="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .bk-day[aria-checked="true"] small{color:var(--yellow)}
+  .bk-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .bk-time{background:#fff;border:2px solid rgba(13,38,68,.15);border-radius:999px;padding:10px 4px;font-weight:800;font-size:.92rem;transition:border-color .18s,background .18s}
+  .bk-time[aria-checked="true"]{background:var(--yellow);border-color:var(--yellow)}
+  .bk-time:disabled{opacity:.42;text-decoration:line-through;cursor:not-allowed}
+  .bk-field{margin-bottom:12px}
+  .bk-field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+  .bk-field input{width:100%;border:2px solid rgba(13,38,68,.22);border-radius:14px;padding:12px 14px;font:inherit;font-weight:600;color:var(--navy);background:#fff}
+  .bk-field input::placeholder{color:#8aa5bd}
+  .bk-field.error input{border-color:var(--red);background:#fff5f5}
+  .bk-field.shake{animation:shake .45s}
+  .bk-summary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-bottom:4px}
+  .bk-summary div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed rgba(13,38,68,.14)}
+  .bk-summary div:last-child{border-bottom:0}
+  .bk-summary dt{color:var(--muted);font-weight:700}
+  .bk-summary dd{margin:0;font-weight:800;text-align:right}
+  .bk-nav{display:flex;gap:10px;margin-top:16px}
+  .bk-nav .btn{flex:1}
+  .bk-nav .btn.ghost{flex:0 0 auto}
+  .bk-note{margin:12px 0 0;font-size:.85rem;color:var(--muted);font-weight:600;text-align:center}
+  .bk-done-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:8px 0 2px;position:relative}
+  .bk-done-wrap.done .ring-draw{animation:draw .6s ease forwards}
+  .bk-done-wrap.done .tick{animation:draw .4s .45s ease forwards}
+  .bk-done-wrap.done .check-ring{animation:pop .5s .5s cubic-bezier(.2,1.8,.4,1)}
+  .bk-done-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.35rem;margin:0}
+  .bk-done-sub{margin:0;color:var(--muted);font-weight:600;line-height:1.5}
+
+  /* 19 before / after */
+  .ba-wrap{position:relative;width:100%;height:238px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);touch-action:pan-y;cursor:ew-resize;background:#fff}
+  .ba-layer{position:absolute;inset:0;padding:16px;text-align:left;overflow:hidden}
+  .ba-before{background:#f2f2f0;color:#555;font-family:Georgia,"Times New Roman",serif}
+  .ba-before .ba-nav{font-size:.78rem;color:#777;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:12px}
+  .ba-before h3{font-size:1.25rem;margin:0 0 8px;font-weight:400;color:#333}
+  .ba-before p{font-size:.85rem;line-height:1.5;margin:0 0 12px}
+  .ba-before .ba-btn{display:inline-block;border:1px solid #999;color:#555;padding:5px 12px;font-size:.82rem;background:#e8e8e8}
+  .ba-after{background:linear-gradient(160deg,#8fd0f5,#e8f6ff);clip-path:inset(0 calc(100% - var(--ba,50%)) 0 0)}
+  .ba-after .ba-nav{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.85rem;margin-bottom:14px}
+  .ba-after .ba-nav span:last-child{background:var(--yellow);border-radius:999px;padding:5px 12px;font-size:.78rem}
+  .ba-after h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.55rem;line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+  .ba-after p{font-size:.9rem;line-height:1.45;margin:0 0 14px;color:var(--navy-2);font-weight:600}
+  .ba-after .ba-btn{display:inline-block;background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:10px 18px;font-size:.88rem;box-shadow:0 10px 20px rgba(13,38,68,.25)}
+  .ba-after .ba-stars{color:#e6b800;letter-spacing:2px;margin-top:12px;font-size:.95rem}
+  .ba-after .ba-stars b{color:var(--navy);letter-spacing:0;font-size:.82rem}
+  .ba-tag{position:absolute;top:12px;z-index:3;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:999px;pointer-events:none}
+  .ba-tag.before{right:12px;background:rgba(60,60,60,.75);color:#fff}
+  .ba-tag.after{left:12px;background:var(--yellow);color:var(--navy)}
+  .ba-handle{position:absolute;top:0;bottom:0;left:var(--ba,50%);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(13,38,68,.25);z-index:4;pointer-events:none}
+  .ba-handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 10px 22px rgba(13,38,68,.35)}
+  .ba-range{width:100%;accent-color:var(--navy);min-height:44px;margin:0}
+
+  /* 20 star rating */
+  .rate-stars{display:flex;gap:6px}
+  .rate-star{background:none;border:0;padding:4px;min-height:52px;border-radius:14px}
+  .rate-star svg{display:block;transition:transform .3s cubic-bezier(.2,2,.4,1)}
+  .rate-star path{fill:#fff;stroke:rgba(13,38,68,.45);stroke-width:1.8;transition:fill .18s,stroke .18s}
+  .rate-star.filled path{fill:var(--yellow);stroke:#c9a400}
+  .rate-star.pop svg{animation:starPop .45s cubic-bezier(.2,2.2,.4,1)}
+  @keyframes starPop{0%{transform:scale(.6) rotate(-14deg)}60%{transform:scale(1.3) rotate(6deg)}100%{transform:scale(1)}}
+  .rate-label{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.15rem;margin:0;min-height:1.4em}
+
+  /* 21 sticky call bar (phone mock) */
+  .phone{width:min(258px,100%);height:262px;border:3px solid var(--navy);border-radius:30px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);text-align:left}
+  .phone-scroll{flex:1;overflow-y:auto;padding:16px 16px 20px;overscroll-behavior:contain}
+  .phone-scroll h3{font-family:"Bricolage Grotesque",sans-serif;margin:0 0 6px;font-size:1.15rem;line-height:1.15}
+  .phone-scroll p{margin:0 0 12px;color:var(--muted);font-size:.88rem;line-height:1.5;font-weight:600}
+  .phone-block{background:var(--sky-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-weight:700;font-size:.9rem}
+  .phone-block small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+  .phone-bar{flex:none;display:flex;gap:9px;padding:11px 12px calc(11px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -8px 20px rgba(13,38,68,.10)}
+  .phone-bar button{flex:1;border:0;border-radius:999px;padding:12px 8px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  .phone-bar .call{background:var(--yellow);color:var(--navy)}
+  .phone-bar .book{background:var(--navy);color:#fff}
+  .phone-bar button:active{transform:scale(.96)}
+
+  /* 22 menu accordion */
+  .acc{width:100%;display:grid;gap:9px;text-align:left}
+  .acc-item{background:#fff;border:2px solid rgba(13,38,68,.13);border-radius:16px;overflow:hidden;transition:border-color .2s}
+  .acc-item.open{border-color:var(--navy)}
+  .acc-btn{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:14px 16px;font-weight:800;font-family:"Bricolage Grotesque",sans-serif;font-size:1.02rem;text-align:left}
+  .acc-btn .acc-count{margin-left:auto;background:var(--sky-2);border-radius:999px;padding:2px 10px;font-size:.78rem;font-family:"Public Sans",sans-serif}
+  .acc-btn svg{flex:none;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+  .acc-item.open .acc-btn svg{transform:rotate(180deg)}
+  .acc-panel{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .45s cubic-bezier(.2,1.15,.4,1),visibility 0s linear .45s}
+  .acc-item.open .acc-panel{visibility:visible;transition:max-height .45s cubic-bezier(.2,1.15,.4,1),visibility 0s}
+  .acc-list{list-style:none;margin:0;padding:2px 16px 14px;display:grid;gap:9px}
+  .acc-list li{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:.93rem}
+  .acc-list .dots{flex:1;border-bottom:2px dotted rgba(13,38,68,.25);transform:translateY(-3px)}
+  .acc-list .acc-price{font-weight:800}
+  .acc-list small{display:block;color:var(--muted);font-weight:600}
+
+  /* 23 countdown */
+  .cd-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.2rem;margin:0}
+  .cd-row{display:flex;gap:9px}
+  .cd-box{background:var(--navy);color:#fff;border-radius:16px;width:64px;padding:11px 0 9px;box-shadow:0 12px 24px rgba(13,38,68,.25)}
+  .cd-box b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.65rem;line-height:1;color:var(--yellow);font-variant-numeric:tabular-nums}
+  .cd-box b.tick{animation:cdTick .4s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes cdTick{0%{transform:translateY(-7px);opacity:.3}100%{transform:none;opacity:1}}
+  .cd-box small{font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#bcd9f2}
+
+  /* 24 add to cart */
+  .cart-stage{align-items:stretch;text-align:left;justify-content:flex-start}
+  .cart-top{display:flex;align-items:center;justify-content:space-between}
+  .cart-top strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
+  .cart-btn{position:relative;width:52px;height:52px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px rgba(13,38,68,.28)}
+  .cart-btn.wiggle{animation:cartWiggle .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes cartWiggle{0%,100%{transform:none}25%{transform:rotate(-9deg) scale(1.08)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+  .cart-badge{position:absolute;top:-5px;right:-5px;min-width:24px;height:24px;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:.82rem;display:grid;place-items:center;padding:0 6px;border:2.5px solid #fff}
+  .cart-badge.pop{animation:pop .45s cubic-bezier(.2,1.9,.4,1)}
+  .cart-item{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin-top:14px}
+  .cart-thumb{flex:none;width:52px;height:52px;border-radius:15px;background:#fff3c4;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem}
+  .cart-item strong{display:block}
+  .cart-item small{color:var(--muted);font-weight:600}
+  .cart-item .btn{margin-left:auto;padding:10px 17px;flex:none}
+  .fly-dot{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid #fff;box-shadow:0 10px 20px rgba(13,38,68,.30);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:.9rem;pointer-events:none;z-index:6}
+
+  /* 25 pricing toggle */
+  .price-toggle{display:inline-flex;align-items:center;gap:12px;font-weight:800}
+  .price-toggle .pt-label{color:var(--muted);transition:color .2s}
+  .price-toggle .pt-label.on{color:var(--navy)}
+  .pt-switch{width:64px;height:36px;min-height:36px;border-radius:999px;border:0;background:var(--navy);position:relative;flex:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+  .pt-knob{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:var(--yellow);transition:transform .38s cubic-bezier(.2,1.6,.4,1);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .pt-switch[aria-checked="true"] .pt-knob{transform:translateX(28px)}
+  .pt-save{background:var(--green);color:#fff;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;opacity:0;transform:scale(.7);transition:opacity .25s,transform .3s cubic-bezier(.2,1.8,.4,1)}
+  .pt-save.show{opacity:1;transform:scale(1)}
+  .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;width:100%}
+  .tier{background:#fff;border:2px solid rgba(13,38,68,.13);border-radius:18px;padding:16px 14px;text-align:left}
+  .tier.featured-tier{border-color:var(--navy);background:#fffbe0}
+  .tier h3{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:1rem}
+  .tier .tier-price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.85rem;line-height:1;font-variant-numeric:tabular-nums}
+  .tier .tier-per{display:block;margin-top:3px;font-weight:700;color:var(--muted);font-size:.85rem}
+  .tier p{margin:8px 0 0;color:var(--muted);font-size:.85rem;line-height:1.45;font-weight:600}
+
+  /* 26 scroll reveal */
+  .reveal-box{width:100%;height:238px;overflow-y:auto;border-radius:16px;background:#fff;border:1px solid var(--line);padding:16px;text-align:left;overscroll-behavior:contain}
+  .rv-item{background:linear-gradient(150deg,var(--sky-2),#d8f1fe);border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin-bottom:11px;opacity:0;transform:translateY(20px) scale(.98);transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.3,.4,1)}
+  .rv-item:last-child{margin-bottom:2px}
+  .rv-item.shown{opacity:1;transform:none}
+  .rv-item strong{font-family:"Bricolage Grotesque",sans-serif;display:block;margin-bottom:2px}
+  .rv-item small{color:var(--muted);font-weight:600;line-height:1.45;display:block}
+  .rv-item .rv-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--yellow);font-weight:800;font-size:.85rem;margin-bottom:8px}
+
+  /* 27 chat bubble */
+  .chat-stage{min-height:396px;align-items:stretch;justify-content:flex-start;text-align:left}
+  .chat-fake-page{padding:4px 2px}
+  .chat-fake-page strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;display:block;margin-bottom:5px}
+  .chat-fake-page p{margin:0;color:var(--muted);font-weight:600;line-height:1.5;font-size:.93rem;max-width:250px}
+  .chat-bubble{position:absolute;right:16px;bottom:16px;white-space:nowrap;z-index:5;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;padding:14px 19px;box-shadow:0 16px 30px rgba(13,38,68,.32);animation:chatPop .6s cubic-bezier(.2,1.9,.4,1) both}
+  .chat-bubble::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:3px solid rgba(255,214,10,.85);animation:chatRing 2.4s ease-out infinite;pointer-events:none}
+  @keyframes chatPop{0%{transform:scale(0) translateY(18px);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes chatRing{0%{transform:scale(.92);opacity:1}70%,100%{transform:scale(1.22);opacity:0}}
+  .chat-bubble[hidden]{display:none}
+  .chat-panel{position:absolute;right:14px;bottom:14px;z-index:6;width:min(282px,calc(100% - 28px));background:#fff;border-radius:20px;box-shadow:0 24px 44px rgba(13,38,68,.30);overflow:hidden;transform-origin:bottom right;transform:scale(.6) translateY(24px);opacity:0;visibility:hidden;transition:transform .42s cubic-bezier(.2,1.5,.4,1),opacity .28s,visibility 0s linear .42s}
+  .chat-panel.open{transform:none;opacity:1;visibility:visible;transition:transform .42s cubic-bezier(.2,1.5,.4,1),opacity .28s,visibility 0s}
+  .chat-head{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:12px 15px}
+  .chat-head .chat-avatar{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800}
+  .chat-head strong{display:block;font-size:.95rem;line-height:1.15}
+  .chat-head small{color:#bcd9f2;font-weight:600;font-size:.78rem}
+  .chat-close{margin-left:auto;background:none;border:0;color:#fff;font-size:1.05rem;min-width:40px;min-height:40px;border-radius:50%}
+  .chat-msgs{height:168px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:var(--sky-2)}
+  .chat-msg{max-width:84%;padding:10px 13px;border-radius:16px;font-weight:600;font-size:.9rem;line-height:1.45;animation:rise .35s cubic-bezier(.2,1.4,.4,1) both}
+  .chat-msg.them{background:#fff;border-bottom-left-radius:5px;align-self:flex-start;box-shadow:var(--shadow-sm)}
+  .chat-msg.me{background:var(--navy);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+  .chat-typing{display:inline-flex;gap:4px;padding:12px 14px}
+  .chat-typing i{width:7px;height:7px;border-radius:50%;background:#8aa5bd;animation:typingBounce .9s ease-in-out infinite}
+  .chat-typing i:nth-child(2){animation-delay:.15s}
+  .chat-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes typingBounce{0%,100%{transform:none;opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+  .chat-chips{display:flex;flex-wrap:wrap;gap:7px;padding:11px 13px 13px;background:#fff}
+  .chat-chip{border:2px solid rgba(13,38,68,.18);background:#fff;border-radius:999px;padding:8px 13px;font-weight:700;font-size:.86rem;min-height:40px}
+  .chat-chip:active{background:var(--yellow);border-color:var(--yellow)}
+
   /* ---------- footer ---------- */
   .closing{margin-top:44px;background:var(--navy);color:#fff;border-radius:30px;padding:34px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
   .closing::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,214,10,.16);right:-110px;top:-160px}
@@ -297,13 +521,39 @@
   .closing a:hover{transform:translateY(-2px)}
   .credit{margin:22px 4px 0;color:var(--muted);font-size:.88rem;line-height:1.5}
 
+  /* ============================================================
+     HOLIDAY THEME — TEMPORARY (added Dec 2026, remove after Christmas)
+     To remove: delete this CSS block, the HOLIDAY JS block at the
+     end of the script, the class="holiday" on <body>, and the
+     .holiday-garland div. Everything else stays as-is.
+     ============================================================ */
+  .holiday .wrap{padding-top:58px}
+  .holiday .pill .dot{background:#d93a42;box-shadow:0 0 0 3px rgba(217,58,66,.25)}
+  .holiday .new-badge{background:#b3272f}
+  .holiday-garland{position:absolute;top:0;left:0;right:0;height:66px;overflow:hidden;pointer-events:none;z-index:6}
+  .holiday-garland svg{display:block;width:100%;height:100%}
+  .holiday-garland .wire{fill:none;stroke:rgba(18,90,60,.55);stroke-width:2}
+  .holiday-garland .bulb{animation:bulbTwinkle 1.9s ease-in-out infinite alternate}
+  @keyframes bulbTwinkle{from{opacity:.45}to{opacity:1}}
+  .holiday-snow{position:fixed;inset:0;pointer-events:none;z-index:70}
+  .holiday-chip{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--navy);font-weight:800;font-size:.9rem;border-radius:999px;padding:9px 16px;margin-top:16px;box-shadow:var(--shadow-sm)}
+  .holiday-chip .holly{position:relative;width:18px;height:14px;flex:none}
+  .holiday-chip .holly::before,.holiday-chip .holly::after{content:"";position:absolute;top:2px;width:11px;height:8px;background:#12805c;border-radius:0 80% 0 80%}
+  .holiday-chip .holly::before{left:0;transform:rotate(-24deg)}
+  .holiday-chip .holly::after{right:0;transform:scaleX(-1) rotate(-24deg)}
+  .holiday-chip .holly i{position:absolute;left:50%;bottom:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#d93a42;box-shadow:7px 1px 0 -1px #d93a42}
+  .holiday-lights{display:flex;justify-content:center;gap:16px;margin-bottom:18px;position:relative}
+  .holiday-lights i{width:11px;height:11px;border-radius:50%;animation:bulbTwinkle 1.7s ease-in-out infinite alternate}
+  /* ============ end HOLIDAY THEME ============ */
+
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
     html{scroll-behavior:auto}
   }
 </style>
 </head>
-<body>
+<body class="holiday">
+<div class="holiday-garland" aria-hidden="true"></div>
 <div class="clouds" aria-hidden="true">
   <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
 </div>
@@ -312,23 +562,140 @@
   <header class="hero">
     <span class="pill"><span class="dot"></span>Scanista · client demo</span>
     <h1>Little touches.<br><span class="hl">Big first impression.</span></h1>
-    <p class="lede">Sixteen micro-interactions — the small animations that make a website or QR landing page feel polished instead of plain. Tap, hover, and try every one. Each card says where a local business would actually use it.</p>
+    <p class="lede">Twenty-seven micro-interactions — the small animations that make a website or QR landing page feel polished instead of plain. Start with the real QR code and booking flow up top, then tap, hover, and try the rest. Each card says where a local business would actually use it.</p>
     <div class="hero-meta">
-      <span><b>16</b> live demos</span>
+      <span><b>27</b> live demos</span>
+      <span>Real scannable QR</span>
       <span>Works on your phone</span>
-      <span>Pick your favorites</span>
     </div>
   </header>
 
+  <section class="featured" id="featured" aria-label="Featured demos: QR scan and booking flow">
+
+    <!-- 17 QR SCAN -->
+    <article class="card" data-cat="booking" id="qrCard">
+      <div class="card-head"><span class="num">17</span><div>
+        <h2>QR scan demo</h2>
+        <p class="use"><b>Use it for:</b> the counter, window, or flyer — one branded code that opens your page on a customer's phone. This one is real: it opens this demo page.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage feat-stage">
+        <div class="qr-wrap">
+          <span class="qr-corner tl" aria-hidden="true"></span><span class="qr-corner tr" aria-hidden="true"></span>
+          <span class="qr-corner bl" aria-hidden="true"></span><span class="qr-corner br" aria-hidden="true"></span>
+          <svg viewBox="0 0 49 49" role="img" aria-label="Scannable QR code that opens iambemc.github.io/micro-interactions-demo">
+            <rect width="49" height="49" fill="#ffffff"/>
+            <path d="M4 4h7v1h-7zM12 4h4v1h-4zM17 4h2v1h-2zM22 4h2v1h-2zM25 4h6v1h-6zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h3v1h-3zM19 5h1v1h-1zM21 5h3v1h-3zM28 5h4v1h-4zM34 5h1v1h-1zM36 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM17 6h1v1h-1zM19 6h3v1h-3zM23 6h1v1h-1zM25 6h3v1h-3zM29 6h1v1h-1zM32 6h1v1h-1zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM18 7h3v1h-3zM22 7h3v1h-3zM30 7h1v1h-1zM34 7h1v1h-1zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM16 8h2v1h-2zM20 8h1v1h-1zM23 8h2v1h-2zM26 8h1v1h-1zM29 8h1v1h-1zM32 8h2v1h-2zM35 8h2v1h-2zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h4v1h-4zM18 9h1v1h-1zM20 9h2v1h-2zM23 9h2v1h-2zM27 9h3v1h-3zM31 9h2v1h-2zM34 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM12 11h2v1h-2zM17 11h1v1h-1zM19 11h4v1h-4zM24 11h1v1h-1zM26 11h2v1h-2zM31 11h1v1h-1zM35 11h2v1h-2zM6 12h3v1h-3zM10 12h1v1h-1zM12 12h1v1h-1zM18 12h1v1h-1zM20 12h4v1h-4zM27 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM35 12h1v1h-1zM37 12h3v1h-3zM42 12h3v1h-3zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM17 13h3v1h-3zM22 13h3v1h-3zM26 13h4v1h-4zM32 13h5v1h-5zM38 13h3v1h-3zM42 13h3v1h-3zM4 14h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM26 14h1v1h-1zM30 14h3v1h-3zM34 14h1v1h-1zM36 14h1v1h-1zM38 14h1v1h-1zM5 15h1v1h-1zM8 15h2v1h-2zM13 15h2v1h-2zM17 15h3v1h-3zM21 15h4v1h-4zM26 15h2v1h-2zM29 15h1v1h-1zM31 15h2v1h-2zM35 15h2v1h-2zM38 15h2v1h-2zM41 15h1v1h-1zM5 16h2v1h-2zM10 16h1v1h-1zM13 16h2v1h-2zM16 16h3v1h-3zM21 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h5v1h-5zM35 16h1v1h-1zM37 16h1v1h-1zM41 16h2v1h-2zM44 16h1v1h-1zM5 17h1v1h-1zM7 17h3v1h-3zM12 17h1v1h-1zM14 17h2v1h-2zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM25 17h1v1h-1zM29 17h3v1h-3zM34 17h1v1h-1zM36 17h9v1h-9zM7 18h1v1h-1zM9 18h3v1h-3zM13 18h5v1h-5zM20 18h1v1h-1zM22 18h2v1h-2zM26 18h1v1h-1zM28 18h2v1h-2zM31 18h5v1h-5zM37 18h1v1h-1zM40 18h1v1h-1zM42 18h1v1h-1zM9 19h1v1h-1zM12 19h2v1h-2zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h5v1h-5zM25 19h2v1h-2zM29 19h3v1h-3zM35 19h2v1h-2zM38 19h4v1h-4zM43 19h2v1h-2zM4 20h1v1h-1zM6 20h6v1h-6zM13 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM26 20h2v1h-2zM29 20h1v1h-1zM31 20h1v1h-1zM33 20h1v1h-1zM35 20h1v1h-1zM37 20h1v1h-1zM39 20h1v1h-1zM42 20h2v1h-2zM4 21h3v1h-3zM8 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM32 21h2v1h-2zM35 21h2v1h-2zM38 21h7v1h-7zM4 22h2v1h-2zM7 22h1v1h-1zM9 22h2v1h-2zM13 22h2v1h-2zM16 22h3v1h-3zM24 22h2v1h-2zM27 22h2v1h-2zM30 22h4v1h-4zM37 22h2v1h-2zM40 22h4v1h-4zM4 23h2v1h-2zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM19 23h2v1h-2zM22 23h1v1h-1zM28 23h2v1h-2zM32 23h4v1h-4zM37 23h1v1h-1zM40 23h1v1h-1zM44 23h1v1h-1zM4 24h1v1h-1zM7 24h1v1h-1zM9 24h5v1h-5zM15 24h3v1h-3zM19 24h1v1h-1zM22 24h2v1h-2zM26 24h3v1h-3zM30 24h1v1h-1zM42 24h2v1h-2zM5 25h2v1h-2zM9 25h1v1h-1zM12 25h1v1h-1zM14 25h2v1h-2zM19 25h2v1h-2zM23 25h2v1h-2zM26 25h3v1h-3zM32 25h1v1h-1zM34 25h2v1h-2zM38 25h4v1h-4zM43 25h2v1h-2zM5 26h2v1h-2zM9 26h2v1h-2zM13 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h3v1h-3zM34 26h1v1h-1zM39 26h2v1h-2zM4 27h1v1h-1zM8 27h2v1h-2zM11 27h1v1h-1zM16 27h3v1h-3zM22 27h5v1h-5zM31 27h2v1h-2zM35 27h1v1h-1zM37 27h1v1h-1zM39 27h1v1h-1zM41 27h1v1h-1zM43 27h2v1h-2zM4 28h1v1h-1zM6 28h2v1h-2zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM22 28h1v1h-1zM24 28h3v1h-3zM30 28h1v1h-1zM33 28h1v1h-1zM42 28h2v1h-2zM5 29h1v1h-1zM7 29h3v1h-3zM14 29h2v1h-2zM17 29h1v1h-1zM21 29h1v1h-1zM23 29h2v1h-2zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h4v1h-4zM37 29h5v1h-5zM43 29h2v1h-2zM4 30h1v1h-1zM7 30h6v1h-6zM15 30h1v1h-1zM18 30h3v1h-3zM22 30h1v1h-1zM24 30h2v1h-2zM27 30h1v1h-1zM29 30h3v1h-3zM33 30h1v1h-1zM36 30h1v1h-1zM38 30h3v1h-3zM43 30h1v1h-1zM8 31h2v1h-2zM15 31h1v1h-1zM17 31h2v1h-2zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h4v1h-4zM35 31h2v1h-2zM38 31h1v1h-1zM41 31h1v1h-1zM44 31h1v1h-1zM4 32h3v1h-3zM10 32h3v1h-3zM14 32h2v1h-2zM19 32h1v1h-1zM24 32h1v1h-1zM29 32h3v1h-3zM33 32h3v1h-3zM37 32h1v1h-1zM39 32h1v1h-1zM41 32h3v1h-3zM4 33h1v1h-1zM8 33h2v1h-2zM11 33h3v1h-3zM16 33h1v1h-1zM18 33h1v1h-1zM21 33h2v1h-2zM27 33h1v1h-1zM29 33h4v1h-4zM34 33h1v1h-1zM37 33h1v1h-1zM39 33h3v1h-3zM44 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM14 34h2v1h-2zM19 34h1v1h-1zM22 34h1v1h-1zM25 34h2v1h-2zM28 34h1v1h-1zM30 34h1v1h-1zM37 34h6v1h-6zM4 35h1v1h-1zM6 35h1v1h-1zM9 35h1v1h-1zM11 35h1v1h-1zM14 35h1v1h-1zM21 35h2v1h-2zM28 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM37 35h2v1h-2zM41 35h1v1h-1zM44 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM9 36h6v1h-6zM17 36h1v1h-1zM22 36h5v1h-5zM29 36h1v1h-1zM33 36h1v1h-1zM36 36h5v1h-5zM42 36h2v1h-2zM12 37h2v1h-2zM16 37h1v1h-1zM18 37h3v1h-3zM22 37h1v1h-1zM25 37h1v1h-1zM27 37h2v1h-2zM32 37h1v1h-1zM34 37h3v1h-3zM40 37h5v1h-5zM4 38h7v1h-7zM13 38h2v1h-2zM17 38h1v1h-1zM19 38h3v1h-3zM24 38h1v1h-1zM26 38h1v1h-1zM28 38h1v1h-1zM30 38h3v1h-3zM34 38h3v1h-3zM38 38h1v1h-1zM40 38h2v1h-2zM4 39h1v1h-1zM10 39h1v1h-1zM14 39h8v1h-8zM24 39h3v1h-3zM29 39h3v1h-3zM35 39h2v1h-2zM40 39h2v1h-2zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h1v1h-1zM14 40h3v1h-3zM18 40h1v1h-1zM20 40h2v1h-2zM23 40h1v1h-1zM26 40h2v1h-2zM34 40h1v1h-1zM36 40h5v1h-5zM42 40h1v1h-1zM44 40h1v1h-1zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h4v1h-4zM17 41h2v1h-2zM21 41h1v1h-1zM24 41h1v1h-1zM27 41h1v1h-1zM30 41h1v1h-1zM32 41h2v1h-2zM35 41h1v1h-1zM37 41h1v1h-1zM39 41h1v1h-1zM41 41h1v1h-1zM44 41h1v1h-1zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h3v1h-3zM16 42h1v1h-1zM20 42h4v1h-4zM25 42h1v1h-1zM27 42h1v1h-1zM31 42h2v1h-2zM35 42h1v1h-1zM37 42h5v1h-5zM43 42h1v1h-1zM4 43h1v1h-1zM10 43h1v1h-1zM13 43h3v1h-3zM17 43h1v1h-1zM20 43h1v1h-1zM23 43h1v1h-1zM25 43h1v1h-1zM28 43h3v1h-3zM32 43h1v1h-1zM36 43h1v1h-1zM40 43h2v1h-2zM43 43h1v1h-1zM4 44h7v1h-7zM13 44h1v1h-1zM19 44h1v1h-1zM21 44h2v1h-2zM24 44h1v1h-1zM27 44h1v1h-1zM29 44h2v1h-2zM33 44h1v1h-1zM35 44h1v1h-1zM39 44h2v1h-2zM42 44h1v1h-1z" fill="#0D2644"/>
+          </svg>
+          <span class="qr-badge" aria-hidden="true">S</span>
+        </div>
+        <p class="qr-scan-label">Point your phone camera at the code</p>
+        <p class="qr-url">Opens <a href="https://iambemc.github.io/micro-interactions-demo/">iambemc.github.io/micro-interactions-demo</a></p>
+        <ul class="qr-steps">
+          <li><b>1</b>Scan</li>
+          <li><b>2</b>Page opens</li>
+          <li><b>3</b>Book in a tap</li>
+        </ul>
+        <button class="btn yellow" id="qrToBooking" type="button">See where it lands: the booking flow</button>
+      </div>
+    </article>
+
+    <!-- 18 BOOKING FLOW -->
+    <article class="card" data-cat="booking" id="bookingCard">
+      <div class="card-head"><span class="num">18</span><div>
+        <h2>Booking flow</h2>
+        <p class="use"><b>Use it for:</b> turning a scan into an appointment — service, time, details, done. Try the whole thing; it takes about 20 seconds.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage feat-stage bk-stage" id="bkStage">
+        <div class="bk-biz">
+          <span class="bk-avatar" aria-hidden="true">S</span>
+          <div>
+            <strong>Sunny Side Salon<span class="example-tag">Example</span></strong>
+            <small>Walk-ins welcome · Norwalk</small>
+          </div>
+        </div>
+        <div class="bk-progress" aria-hidden="true">
+          <div class="bk-track"><div class="bk-fill" id="bkFill"></div></div>
+          <div class="bk-labels" id="bkLabels"><span class="on">Service</span><span>Day &amp; time</span><span>Details</span><span>Done</span></div>
+        </div>
+
+        <div class="bk-step active" data-step="1">
+          <p class="bk-q">What are we doing today?</p>
+          <div class="bk-opts" role="radiogroup" aria-label="Choose a service (example)">
+            <button class="bk-opt bk-service" type="button" role="radio" aria-checked="true" data-service="Haircut" data-price="$35" data-length="45 min">
+              <span class="bk-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+              <span>Haircut<small>Cut, wash &amp; style · 45 min</small></span><span class="bk-price">$35</span>
+            </button>
+            <button class="bk-opt bk-service" type="button" role="radio" aria-checked="false" data-service="Color &amp; style" data-price="$85" data-length="2 hrs">
+              <span class="bk-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+              <span>Color &amp; style<small>Full color and finish · 2 hrs</small></span><span class="bk-price">$85</span>
+            </button>
+            <button class="bk-opt bk-service" type="button" role="radio" aria-checked="false" data-service="Kids cut" data-price="$22" data-length="30 min">
+              <span class="bk-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+              <span>Kids cut<small>Ages 12 and under · 30 min</small></span><span class="bk-price">$22</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bk-step" data-step="2">
+          <p class="bk-q">Pick a day &amp; time</p>
+          <div class="bk-days" id="bkDays" role="radiogroup" aria-label="Choose a day"></div>
+          <div class="bk-times" id="bkTimes" role="radiogroup" aria-label="Choose a time"></div>
+          <p class="bk-note" id="bkTimeNote" aria-live="polite"></p>
+        </div>
+
+        <div class="bk-step" data-step="3">
+          <p class="bk-q">Almost there — who is it for?</p>
+          <div class="bk-field" id="bkNameField">
+            <label for="bkName">Your name</label>
+            <input id="bkName" type="text" placeholder="e.g. Maria G." autocomplete="name">
+          </div>
+          <div class="bk-field" id="bkPhoneField">
+            <label for="bkPhone">Mobile number <span style="color:var(--muted);font-weight:600">(for the reminder text)</span></label>
+            <input id="bkPhone" type="tel" placeholder="(562) 555-0100" autocomplete="tel" inputmode="tel">
+          </div>
+          <p class="msg" id="bkFormMsg" aria-live="polite"></p>
+        </div>
+
+        <div class="bk-step" data-step="4">
+          <p class="bk-q">Check it over</p>
+          <dl class="bk-summary">
+            <div><dt>Service</dt><dd id="bkSumService">—</dd></div>
+            <div><dt>When</dt><dd id="bkSumWhen">—</dd></div>
+            <div><dt>Name</dt><dd id="bkSumName">—</dd></div>
+            <div><dt>Reminder to</dt><dd id="bkSumPhone">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="bk-step" data-step="5">
+          <div class="bk-done-wrap" id="bkDoneWrap">
+            <svg class="check-ring" viewBox="0 0 84 84" aria-hidden="true">
+              <circle class="ring" cx="42" cy="42" r="36"/>
+              <circle class="ring-draw" cx="42" cy="42" r="36"/>
+              <path class="tick" d="M27 43.5 38 54 58 31"/>
+            </svg>
+            <p class="bk-done-title" id="bkDoneTitle">You're booked!</p>
+            <p class="bk-done-sub" id="bkDoneSub"></p>
+          </div>
+        </div>
+
+        <div class="bk-nav">
+          <button class="btn ghost" id="bkBack" type="button" hidden>Back</button>
+          <button class="btn" id="bkNext" type="button">Continue</button>
+        </div>
+        <p class="bk-note">Example booking — nothing is sent or saved. On a real page this lands in the shop's calendar with a text reminder.</p>
+      </div>
+    </article>
+  </section>
+
   <nav class="filters" aria-label="Filter demos by use">
     <p>Show me:</p>
-    <button class="chip" data-filter="all" aria-pressed="true">All 16</button>
+    <button class="chip" data-filter="all" aria-pressed="true">All 27</button>
     <button class="chip" data-filter="booking" aria-pressed="false">Booking</button>
     <button class="chip" data-filter="forms" aria-pressed="false">Forms</button>
     <button class="chip" data-filter="reviews" aria-pressed="false">Reviews &amp; social</button>
     <button class="chip" data-filter="browsing" aria-pressed="false">Menus &amp; browsing</button>
   </nav>
-  <p class="count-note" id="countNote" aria-live="polite">Showing all 16 demos.</p>
+  <p class="count-note" id="countNote" aria-live="polite">Showing all 27 demos.</p>
 
   <section class="grid" id="grid">
 
@@ -592,16 +959,250 @@
         <p class="checks-note" id="checksNote" aria-live="polite">Nothing ticked yet — try one.</p>
       </div>
     </article>
+
+    <!-- 19 BEFORE / AFTER -->
+    <article class="card" data-cat="browsing">
+      <div class="card-head"><span class="num">19</span><div>
+        <h2>Before / after slider</h2>
+        <p class="use"><b>Use it for:</b> showing a plain page next to a polished one — or a haircut, a detail job, a remodel.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage">
+        <div class="ba-wrap" id="baWrap" style="--ba:50%">
+          <div class="ba-layer ba-before" aria-hidden="true">
+            <div class="ba-nav">Home&nbsp;&nbsp;|&nbsp;&nbsp;Menu&nbsp;&nbsp;|&nbsp;&nbsp;About&nbsp;&nbsp;|&nbsp;&nbsp;Contact</div>
+            <h3>Marta's Bakery</h3>
+            <p>Welcome to our website. We sell bread and pastries. Please call us for hours and information about our products.</p>
+            <span class="ba-btn">Click here</span>
+          </div>
+          <div class="ba-layer ba-after" aria-hidden="true">
+            <div class="ba-nav"><span>Marta's Bakery</span><span>Order ahead</span></div>
+            <h3>Fresh out of the oven, every morning.</h3>
+            <p>Order by 9 AM and skip the line — we'll text you when it's ready.</p>
+            <span class="ba-btn">See today's bakes</span>
+            <div class="ba-stars">★★★★★ <b>neighbors love us</b></div>
+          </div>
+          <span class="ba-tag after">After</span>
+          <span class="ba-tag before">Before</span>
+          <div class="ba-handle" aria-hidden="true"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+        </div>
+        <input class="ba-range" id="baRange" type="range" min="4" max="96" value="50" aria-label="Reveal the polished version (example bakery page)">
+        <p class="hint">Drag the handle or use the slider</p>
+      </div>
+    </article>
+
+    <!-- 20 STAR RATING -->
+    <article class="card" data-cat="reviews">
+      <div class="card-head"><span class="num">20</span><div>
+        <h2>Star-rating tap</h2>
+        <p class="use"><b>Use it for:</b> asking happy customers for a review right after a visit, while the good mood lasts.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage" id="rateStage">
+        <div class="rate-stars" id="rateStars" role="radiogroup" aria-label="Rate your visit (example)"></div>
+        <p class="rate-label" id="rateLabel" aria-live="polite">How was your visit?</p>
+        <p class="hint" id="rateHint">Tap a star</p>
+      </div>
+    </article>
+
+    <!-- 21 STICKY CALL BAR -->
+    <article class="card" data-cat="booking">
+      <div class="card-head"><span class="num">21</span><div>
+        <h2>Sticky call bar</h2>
+        <p class="use"><b>Use it for:</b> keeping “Call” and “Book” under the customer's thumb on every phone screen.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage">
+        <div class="phone">
+          <div class="phone-scroll" id="phoneScroll" tabindex="0" aria-label="Example shop page inside a phone — scroll it">
+            <h3>Sunny Side Salon<span class="example-tag">Example</span></h3>
+            <p>Cuts, color, and kids' styles in the neighborhood. Scroll down — watch the bottom bar.</p>
+            <div class="phone-block">Haircut<small>45 min · from $35</small></div>
+            <div class="phone-block">Color &amp; style<small>2 hrs · from $85</small></div>
+            <div class="phone-block">Kids cut<small>30 min · from $22</small></div>
+            <div class="phone-block">Hours<small>Tue–Sat · 9 AM – 6 PM</small></div>
+            <div class="phone-block">Find us<small>Example address, Norwalk</small></div>
+            <p style="margin-bottom:0">That's the whole page — and the call button never left.</p>
+          </div>
+          <div class="phone-bar">
+            <button class="call" id="stickyCall" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>Call now</button>
+            <button class="book" id="stickyBook" type="button">Book</button>
+          </div>
+        </div>
+        <p class="hint" id="stickyHint" aria-live="polite">Scroll inside the phone — the bar stays put</p>
+      </div>
+    </article>
+
+    <!-- 22 MENU ACCORDION -->
+    <article class="card" data-cat="browsing">
+      <div class="card-head"><span class="num">22</span><div>
+        <h2>Menu accordion</h2>
+        <p class="use"><b>Use it for:</b> a full menu or price list that opens one section at a time instead of one long scroll.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage" style="justify-content:flex-start">
+        <div class="acc" id="accordion">
+          <div class="acc-item open">
+            <button class="acc-btn" type="button" aria-expanded="true">Breakfast<span class="acc-count">3 items</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+            <div class="acc-panel"><ul class="acc-list">
+              <li><span>Breakfast burrito<small>Eggs, potatoes, cheese</small></span><span class="dots"></span><span class="acc-price">$9</span></li>
+              <li><span>Buttermilk pancakes<small>Stack of three</small></span><span class="dots"></span><span class="acc-price">$8</span></li>
+              <li><span>Avocado toast<small>Sourdough, chili crunch</small></span><span class="dots"></span><span class="acc-price">$7</span></li>
+            </ul></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" type="button" aria-expanded="false">Lunch<span class="acc-count">3 items</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+            <div class="acc-panel"><ul class="acc-list">
+              <li><span>Turkey club<small>With fries or salad</small></span><span class="dots"></span><span class="acc-price">$12</span></li>
+              <li><span>Garden salad<small>Add chicken for $4</small></span><span class="dots"></span><span class="acc-price">$10</span></li>
+              <li><span>Soup of the day<small>Ask your server</small></span><span class="dots"></span><span class="acc-price">$6</span></li>
+            </ul></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" type="button" aria-expanded="false">Drinks<span class="acc-count">3 items</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+            <div class="acc-panel"><ul class="acc-list">
+              <li><span>Cold brew<small>House blend</small></span><span class="dots"></span><span class="acc-price">$5</span></li>
+              <li><span>Agua fresca<small>Flavor rotates daily</small></span><span class="dots"></span><span class="acc-price">$4</span></li>
+              <li><span>Orange juice<small>Fresh squeezed</small></span><span class="dots"></span><span class="acc-price">$5</span></li>
+            </ul></div>
+          </div>
+        </div>
+        <p class="hint">Example menu — tap a section</p>
+      </div>
+    </article>
+
+    <!-- 23 COUNTDOWN -->
+    <article class="card" data-cat="browsing">
+      <div class="card-head"><span class="num">23</span><div>
+        <h2>Countdown timer</h2>
+        <p class="use"><b>Use it for:</b> a weekend special or booking deadline that gives people a reason to act now.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage">
+        <p class="cd-title">Weekend special ends in<span class="example-tag">Example</span></p>
+        <div class="cd-row" role="timer" aria-label="Example countdown to Sunday night">
+          <div class="cd-box"><b id="cdD">0</b><small>Days</small></div>
+          <div class="cd-box"><b id="cdH">00</b><small>Hours</small></div>
+          <div class="cd-box"><b id="cdM">00</b><small>Mins</small></div>
+          <div class="cd-box"><b id="cdS">00</b><small>Secs</small></div>
+        </div>
+        <p class="hint">Counting down to Sunday night, live</p>
+      </div>
+    </article>
+
+    <!-- 24 ADD TO CART -->
+    <article class="card" data-cat="browsing">
+      <div class="card-head"><span class="num">24</span><div>
+        <h2>Add-to-cart fly</h2>
+        <p class="use"><b>Use it for:</b> online ordering where the item visibly lands in the cart, so nobody wonders if it worked.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage cart-stage" id="cartStage">
+        <div class="cart-top">
+          <strong>Marta's Bakery<span class="example-tag">Example</span></strong>
+          <button class="cart-btn" id="cartBtn" type="button" aria-label="Cart (example)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+        </div>
+        <div class="cart-item">
+          <span class="cart-thumb" aria-hidden="true">S</span>
+          <div><strong>Sourdough loaf</strong><small>Baked this morning · $8</small></div>
+          <button class="btn yellow" id="addCartBtn" type="button">Add</button>
+        </div>
+        <div class="cart-item">
+          <span class="cart-thumb" aria-hidden="true" style="background:#e8f6ff">C</span>
+          <div><strong>Cinnamon roll</strong><small>Warm at 8 AM · $5</small></div>
+          <button class="btn yellow add-cart" type="button" data-name="Cinnamon roll" data-price="5" data-letter="C">Add</button>
+        </div>
+        <p class="hint" id="cartHint" aria-live="polite" style="text-align:center;margin-top:14px">Tap Add and watch it fly</p>
+      </div>
+    </article>
+
+    <!-- 25 PRICING TOGGLE -->
+    <article class="card" data-cat="browsing">
+      <div class="card-head"><span class="num">25</span><div>
+        <h2>Pricing toggle</h2>
+        <p class="use"><b>Use it for:</b> memberships and care plans — flip monthly/yearly and watch the numbers roll.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage">
+        <div class="price-toggle">
+          <span class="pt-label on" id="ptMonthly">Monthly</span>
+          <button class="pt-switch" id="ptSwitch" type="button" role="switch" aria-checked="false" aria-label="Show yearly pricing (example)"><span class="pt-knob"></span></button>
+          <span class="pt-label" id="ptYearly">Yearly</span>
+          <span class="pt-save" id="ptSave">2 months free</span>
+        </div>
+        <div class="tiers">
+          <div class="tier">
+            <h3>Starter<span class="example-tag">Example</span></h3>
+            <span class="tier-price">$<span class="tier-num" data-monthly="29" data-yearly="290">29</span></span>
+            <span class="tier-per tier-per-label">/ month</span>
+            <p>One location, booking page, and a branded QR code.</p>
+          </div>
+          <div class="tier featured-tier">
+            <h3>Growth<span class="example-tag">Example</span></h3>
+            <span class="tier-price">$<span class="tier-num" data-monthly="59" data-yearly="590">59</span></span>
+            <span class="tier-per tier-per-label">/ month</span>
+            <p>Everything in Starter, plus reviews and reminders.</p>
+          </div>
+        </div>
+        <p class="hint" id="ptHint">Example prices — flip the switch</p>
+      </div>
+    </article>
+
+    <!-- 26 SCROLL REVEAL -->
+    <article class="card" data-cat="browsing">
+      <div class="card-head"><span class="num">26</span><div>
+        <h2>Scroll reveal</h2>
+        <p class="use"><b>Use it for:</b> services, specials, and reviews that rise into place as customers scroll your page.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage">
+        <div class="reveal-box" id="revealBox" tabindex="0" aria-label="Example page sections — scroll to reveal them">
+          <div class="rv-item"><span class="rv-num">1</span><strong>Welcome in</strong><small>The first section greets people as the page opens.</small></div>
+          <div class="rv-item"><span class="rv-num">2</span><strong>Today's specials</strong><small>Each block rises gently instead of popping in all at once.</small></div>
+          <div class="rv-item"><span class="rv-num">3</span><strong>What neighbors say</strong><small>Reviews slide up one by one, guiding the eye down.</small></div>
+          <div class="rv-item"><span class="rv-num">4</span><strong>Book a visit</strong><small>The call to action arrives last, right when they're ready.</small></div>
+          <div class="rv-item"><span class="rv-num">5</span><strong>Find us</strong><small>Hours and directions close the page, still moving smoothly.</small></div>
+        </div>
+        <button class="btn ghost" id="revealReplay" type="button">Replay</button>
+        <p class="hint">Scroll inside the box</p>
+      </div>
+    </article>
+
+    <!-- 27 CHAT BUBBLE -->
+    <article class="card" data-cat="forms">
+      <div class="card-head"><span class="num">27</span><div>
+        <h2>Chat bubble pop</h2>
+        <p class="use"><b>Use it for:</b> a friendly “Questions? Text us” bubble that bounces in and answers the basics.</p>
+      </div><span class="new-badge">NEW</span></div>
+      <div class="stage chat-stage">
+        <div class="chat-fake-page">
+          <strong>Sunny Side Salon<span class="example-tag">Example</span></strong>
+          <p>Cuts, color, and kids' styles. Questions about hours or prices? The bubble in the corner has you covered.</p>
+        </div>
+        <button class="chat-bubble" id="chatBubble" type="button" aria-expanded="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Questions? Text us
+        </button>
+        <div class="chat-panel" id="chatPanel" aria-label="Example chat with Sunny Side Salon">
+          <div class="chat-head">
+            <span class="chat-avatar" aria-hidden="true">S</span>
+            <div><strong>Sunny Side Salon</strong><small>Example chat · replies instantly</small></div>
+            <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">✕</button>
+          </div>
+          <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+          <div class="chat-chips" id="chatChips">
+            <button class="chat-chip" type="button" data-q="What are your hours?" data-a="We're open Tuesday to Saturday, 9 AM to 6 PM. Walk-ins welcome! (Example answer)">Hours?</button>
+            <button class="chat-chip" type="button" data-q="How do I book?" data-a="Tap Book and pick a time — it takes about 20 seconds. Try demo 18 at the top of this page! (Example answer)">Book a visit</button>
+            <button class="chat-chip" type="button" data-q="What are your prices?" data-a="Haircuts start at $35, color at $85, kids cuts at $22. (Example prices)">Prices?</button>
+          </div>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section class="closing">
     <h2>Want a few of these on your site?</h2>
-    <p>Pick the ones that fit how your customers book, order, and leave reviews — and Scanista can build them into your page or QR landing page in your own colors.</p>
+    <p>Pick the ones that fit how your customers scan, book, order, and leave reviews — and Scanista can build them into your page or QR landing page in your own colors.</p>
     <a href="mailto:brittany@scanistaqr.com?subject=Micro-interactions%20for%20my%20business">Email brittany@scanistaqr.com
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </section>
-  <p class="credit">Demo page by Scanista. Counts, times, and menu items shown are examples to demonstrate the animations — your real details go in their place.</p>
+  <p class="credit">Demo page by Scanista. The businesses, counts, times, prices, and menu items shown are examples to demonstrate the animations — your real details go in their place. The QR code in demo 17 is real and opens this page.</p>
 </main>
 
 <script>
@@ -624,8 +1225,10 @@
         card.hidden = !match;
         if (match) shown++;
       });
+      var feat = document.getElementById("featured");
+      if (feat) feat.hidden = !Array.prototype.some.call(feat.querySelectorAll(".card"), function(c){ return !c.hidden; });
       countNote.textContent = f === "all"
-        ? "Showing all 16 demos."
+        ? "Showing all 27 demos."
         : "Showing " + shown + " demo" + (shown === 1 ? "" : "s") + " for " + chip.textContent.trim().toLowerCase() + ".";
     });
   });
@@ -916,7 +1519,538 @@
       : n === 1 ? "1 extra added. Nice touch." : n + " extras added. Looking good.";
   }
   addons.forEach(function(a){ a.addEventListener("change", updateChecks); });
+
+  /* ---------- shared confetti for new demos ---------- */
+  function burstInto(container, x, y, count){
+    if (reduced || !container) return;
+    var colors = ["#FFD60A", "#0D2644", "#7fc7ef", "#ffffff", "#12805c"];
+    for (var i = 0; i < (count || 36); i++) {
+      (function(i){
+        var p = document.createElement("span");
+        p.className = "particle";
+        p.style.background = colors[i % colors.length];
+        if (i % 3 === 0) { p.style.borderRadius = "50%"; p.style.width = "9px"; p.style.height = "9px"; }
+        p.style.left = x + "px"; p.style.top = y + "px";
+        container.appendChild(p);
+        var angle = Math.random() * Math.PI * 2;
+        var dist = 60 + Math.random() * 120;
+        var dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist - 55;
+        var anim = p.animate([
+          { transform: "translate(-50%,-50%) rotate(0deg)", opacity: 1 },
+          { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + (dy + 120) + "px)) rotate(" + ((Math.random() - .5) * 540) + "deg)", opacity: 0 }
+        ], { duration: 900 + Math.random() * 450, easing: "cubic-bezier(.15,.8,.4,1)" });
+        anim.onfinish = function(){ p.remove(); };
+      })(i);
+    }
+  }
+
+  /* ---------- 17 QR -> booking scroll ---------- */
+  $("qrToBooking").addEventListener("click", function(){
+    $("bookingCard").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  });
+
+  /* ---------- 18 booking flow ---------- */
+  var bkStage = $("bkStage"), bkFill = $("bkFill"), bkLabels = $("bkLabels").children;
+  var bkSteps = bkStage.querySelectorAll(".bk-step");
+  var bkBack = $("bkBack"), bkNext = $("bkNext");
+  var bkStep = 1;
+  var bkState = { service: "Haircut", price: "$35", dayLabel: "", time: "" };
+  var bkNextText = { 1: "Continue", 2: "Continue", 3: "Review booking", 4: "Confirm booking", 5: "Book another" };
+  var bkFillPct = { 1: 25, 2: 50, 3: 75, 4: 90, 5: 100 };
+  var bkLabelOn = { 1: 0, 2: 1, 3: 2, 4: 2, 5: 3 };
+
+  bkStage.querySelectorAll(".bk-service").forEach(function(opt){
+    opt.addEventListener("click", function(){
+      bkStage.querySelectorAll(".bk-service").forEach(function(o){ o.setAttribute("aria-checked", "false"); });
+      opt.setAttribute("aria-checked", "true");
+      bkState.service = opt.getAttribute("data-service");
+      bkState.price = opt.getAttribute("data-price");
+    });
+  });
+
+  var bkDaysEl = $("bkDays"), bkTimesEl = $("bkTimes"), bkTimeNote = $("bkTimeNote");
+  var bkAllTimes = ["9:00 AM", "10:30 AM", "12:00 PM", "1:30 PM", "3:00 PM", "4:30 PM"];
+  var bkTaken = { 0: [1, 4], 1: [0, 3], 2: [2], 3: [1, 2, 5], 4: [4] };
+  var bkDayButtons = [];
+  (function buildDays(){
+    var fmtDay = new Intl.DateTimeFormat("en-US", { weekday: "short" });
+    var fmtFull = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
+    for (var i = 0; i < 5; i++) {
+      var d = new Date(); d.setDate(d.getDate() + i + 1);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "bk-day"; btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", i === 0 ? "true" : "false");
+      btn.setAttribute("aria-label", fmtFull.format(d));
+      btn.innerHTML = "<small>" + fmtDay.format(d) + "</small>" + d.getDate();
+      btn.setAttribute("data-label", fmtFull.format(d));
+      btn.setAttribute("data-index", String(i));
+      bkDaysEl.appendChild(btn);
+      bkDayButtons.push(btn);
+      if (i === 0) bkState.dayLabel = fmtFull.format(d);
+    }
+  })();
+  function buildTimes(dayIndex){
+    bkTimesEl.innerHTML = "";
+    bkState.time = "";
+    bkAllTimes.forEach(function(t, i){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "bk-time"; btn.textContent = t;
+      btn.setAttribute("role", "radio"); btn.setAttribute("aria-checked", "false");
+      if ((bkTaken[dayIndex] || []).indexOf(i) !== -1) {
+        btn.disabled = true;
+        btn.setAttribute("aria-label", t + " (taken)");
+      } else if (!bkState.time) {
+        bkState.time = t;
+        btn.setAttribute("aria-checked", "true");
+      }
+      btn.addEventListener("click", function(){
+        bkTimesEl.querySelectorAll(".bk-time").forEach(function(o){ o.setAttribute("aria-checked", "false"); });
+        btn.setAttribute("aria-checked", "true");
+        bkState.time = t;
+        bkTimeNote.textContent = bkState.dayLabel + " at " + t + " — good pick.";
+      });
+      bkTimesEl.appendChild(btn);
+    });
+    bkTimeNote.textContent = bkState.dayLabel + " at " + bkState.time + " — struck-through times are taken.";
+  }
+  bkDayButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      bkDayButtons.forEach(function(o){ o.setAttribute("aria-checked", "false"); });
+      btn.setAttribute("aria-checked", "true");
+      bkState.dayLabel = btn.getAttribute("data-label");
+      buildTimes(Number(btn.getAttribute("data-index")));
+    });
+  });
+  buildTimes(0);
+
+  function bkShow(step, back){
+    bkStep = step;
+    bkSteps.forEach(function(s){
+      var active = Number(s.getAttribute("data-step")) === step;
+      s.classList.toggle("active", active);
+      s.classList.toggle("back", active && !!back);
+    });
+    bkFill.style.width = bkFillPct[step] + "%";
+    for (var i = 0; i < bkLabels.length; i++) bkLabels[i].classList.toggle("on", i <= bkLabelOn[step]);
+    bkBack.hidden = step === 1 || step === 5;
+    bkNext.textContent = bkNextText[step];
+  }
+  function bkValidateDetails(){
+    var name = $("bkName").value.trim();
+    var digits = $("bkPhone").value.replace(/\D/g, "");
+    if (digits.length === 11 && digits.charAt(0) === "1") digits = digits.slice(1);
+    var nameOk = name.length > 0, phoneOk = digits.length === 10;
+    [["bkNameField", nameOk], ["bkPhoneField", phoneOk]].forEach(function(pair){
+      var field = $(pair[0]);
+      field.classList.remove("shake", "error"); void field.offsetWidth;
+      if (!pair[1]) field.classList.add("shake", "error");
+    });
+    var msg = $("bkFormMsg");
+    if (!nameOk && !phoneOk) { msg.className = "msg err"; msg.textContent = "Add your name and a 10-digit mobile number."; }
+    else if (!nameOk) { msg.className = "msg err"; msg.textContent = "Add your name so the shop knows who to expect."; }
+    else if (!phoneOk) { msg.className = "msg err"; msg.textContent = "That mobile number looks short — check for 10 digits."; }
+    else { msg.className = "msg good"; msg.textContent = "Looks good, " + name.split(" ")[0] + "."; }
+    return nameOk && phoneOk;
+  }
+  bkNext.addEventListener("click", function(){
+    if (bkStep === 3 && !bkValidateDetails()) return;
+    if (bkStep === 3) {
+      $("bkSumService").textContent = bkState.service + " · " + bkState.price;
+      $("bkSumWhen").textContent = bkState.dayLabel + " · " + bkState.time;
+      $("bkSumName").textContent = $("bkName").value.trim();
+      $("bkSumPhone").textContent = $("bkPhone").value.trim();
+    }
+    if (bkStep === 4) {
+      var first = $("bkName").value.trim().split(" ")[0] || "friend";
+      $("bkDoneTitle").textContent = "You're booked, " + first + "!";
+      $("bkDoneSub").textContent = bkState.service + " on " + bkState.dayLabel + " at " + bkState.time + ". Example only — nothing was sent or saved.";
+      bkShow(5);
+      $("bkDoneWrap").classList.add("done");
+      var r = bkStage.getBoundingClientRect(), w = $("bkDoneWrap").getBoundingClientRect();
+      burstInto(bkStage, w.left - r.left + w.width / 2, w.top - r.top + 44, 44);
+      return;
+    }
+    if (bkStep === 5) {
+      $("bkDoneWrap").classList.remove("done");
+      bkShow(1, true);
+      return;
+    }
+    bkShow(bkStep + 1);
+  });
+  bkBack.addEventListener("click", function(){ if (bkStep > 1) bkShow(bkStep - 1, true); });
+  bkShow(1);
+
+  /* ---------- 19 before / after ---------- */
+  var baWrap = $("baWrap"), baRange = $("baRange");
+  function baSet(pct){
+    pct = Math.max(4, Math.min(96, pct));
+    baWrap.style.setProperty("--ba", pct + "%");
+    baRange.value = String(Math.round(pct));
+  }
+  baRange.addEventListener("input", function(){ baSet(Number(baRange.value)); });
+  var baDragging = false;
+  function baFromEvent(e){
+    var r = baWrap.getBoundingClientRect();
+    baSet(((e.clientX - r.left) / r.width) * 100);
+  }
+  baWrap.addEventListener("pointerdown", function(e){
+    baDragging = true;
+    baWrap.setPointerCapture(e.pointerId);
+    baFromEvent(e);
+  });
+  baWrap.addEventListener("pointermove", function(e){ if (baDragging) baFromEvent(e); });
+  baWrap.addEventListener("pointerup", function(){ baDragging = false; });
+  baWrap.addEventListener("pointercancel", function(){ baDragging = false; });
+
+  /* ---------- 20 star rating ---------- */
+  var rateStars = $("rateStars"), rateLabel = $("rateLabel"), rateHint = $("rateHint"), rateStage = $("rateStage");
+  var rateWords = ["", "1 — Not great", "2 — Meh", "3 — Okay", "4 — Really good", "5 — Loved it!"];
+  var rating = 0, rateButtons = [];
+  function paintStars(n, popLast){
+    rateButtons.forEach(function(btn, i){
+      btn.classList.toggle("filled", i < n);
+      btn.setAttribute("aria-checked", String(i + 1 === rating));
+      if (popLast && i === n - 1) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
+    });
+  }
+  for (var si = 1; si <= 5; si++) {
+    (function(n){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rate-star"; btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", "false");
+      btn.setAttribute("aria-label", n + (n === 1 ? " star" : " stars"));
+      btn.innerHTML = '<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+      btn.addEventListener("click", function(){
+        rating = n;
+        paintStars(n, true);
+        rateLabel.textContent = rateWords[n];
+        rateHint.textContent = n >= 4
+          ? "Thanks! On a real page, this opens your review link."
+          : "Thanks for telling us — on a real page, this asks what we can fix.";
+        var r = rateStage.getBoundingClientRect(), b = btn.getBoundingClientRect();
+        burstInto(rateStage, b.left - r.left + b.width / 2, b.top - r.top + b.height / 2, 26);
+      });
+      btn.addEventListener("mouseenter", function(){ paintStars(n, false); });
+      rateStars.appendChild(btn);
+      rateButtons.push(btn);
+    })(si);
+  }
+  rateStars.addEventListener("mouseleave", function(){ paintStars(rating, false); });
+
+  /* ---------- 21 sticky call bar ---------- */
+  var stickyHint = $("stickyHint"), phoneScroll = $("phoneScroll"), stickyScrolled = false;
+  phoneScroll.addEventListener("scroll", function(){
+    if (!stickyScrolled && phoneScroll.scrollTop > 40) {
+      stickyScrolled = true;
+      stickyHint.textContent = "See? Call and Book are still right there.";
+    }
+  });
+  $("stickyCall").addEventListener("click", function(){
+    stickyHint.textContent = "On a real page, that dials the shop in one tap.";
+  });
+  $("stickyBook").addEventListener("click", function(){
+    stickyHint.textContent = "On a real page, that opens booking — like demo 18 up top.";
+    $("bookingCard").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  });
+
+  /* ---------- 22 menu accordion ---------- */
+  var accItems = document.querySelectorAll("#accordion .acc-item");
+  function accSet(item, open){
+    item.classList.toggle("open", open);
+    item.querySelector(".acc-btn").setAttribute("aria-expanded", String(open));
+    var panel = item.querySelector(".acc-panel");
+    panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+  }
+  accItems.forEach(function(item){
+    accSet(item, item.classList.contains("open"));
+    item.querySelector(".acc-btn").addEventListener("click", function(){
+      var willOpen = !item.classList.contains("open");
+      accItems.forEach(function(other){ accSet(other, false); });
+      if (willOpen) accSet(item, true);
+    });
+  });
+  window.addEventListener("resize", function(){
+    accItems.forEach(function(item){ if (item.classList.contains("open")) accSet(item, true); });
+  });
+
+  /* ---------- 23 countdown ---------- */
+  var cdEls = { d: $("cdD"), h: $("cdH"), m: $("cdM"), s: $("cdS") };
+  var cdTarget = (function(){
+    var now = new Date(), t = new Date(now);
+    t.setDate(t.getDate() + ((7 - t.getDay()) % 7));
+    t.setHours(23, 59, 59, 999);
+    if (t <= now) t.setDate(t.getDate() + 7);
+    return t;
+  })();
+  function cdPad(n){ return (n < 10 ? "0" : "") + n; }
+  function cdSet(el, val){
+    if (el.textContent !== val) {
+      el.textContent = val;
+      el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+    }
+  }
+  function cdUpdate(){
+    var diff = Math.max(0, cdTarget - new Date());
+    var totalSec = Math.floor(diff / 1000);
+    cdSet(cdEls.d, String(Math.floor(totalSec / 86400)));
+    cdSet(cdEls.h, cdPad(Math.floor(totalSec % 86400 / 3600)));
+    cdSet(cdEls.m, cdPad(Math.floor(totalSec % 3600 / 60)));
+    cdSet(cdEls.s, cdPad(totalSec % 60));
+  }
+  cdUpdate();
+  setInterval(cdUpdate, 1000);
+
+  /* ---------- 24 add to cart ---------- */
+  var cartStage = $("cartStage"), cartBtn = $("cartBtn"), cartBadge = $("cartBadge"), cartHint = $("cartHint");
+  var cartCount = 0, cartTotal = 0;
+  function cartLand(name, price){
+    cartCount++; cartTotal += price;
+    cartBadge.textContent = String(cartCount);
+    cartBadge.classList.remove("pop"); void cartBadge.offsetWidth; cartBadge.classList.add("pop");
+    cartBtn.classList.remove("wiggle"); void cartBtn.offsetWidth; cartBtn.classList.add("wiggle");
+    cartHint.textContent = cartCount + (cartCount === 1 ? " item" : " items") + " · $" + cartTotal + " total (example) — " + name + " added.";
+  }
+  document.querySelectorAll("#addCartBtn, .add-cart").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var name = btn.getAttribute("data-name") || "Sourdough loaf";
+      var price = Number(btn.getAttribute("data-price") || 8);
+      var letter = btn.getAttribute("data-letter") || "S";
+      if (reduced) { cartLand(name, price); return; }
+      var sr = cartStage.getBoundingClientRect();
+      var br = btn.getBoundingClientRect(), cr = cartBtn.getBoundingClientRect();
+      var x0 = br.left - sr.left + br.width / 2, y0 = br.top - sr.top + br.height / 2;
+      var x1 = cr.left - sr.left + cr.width / 2, y1 = cr.top - sr.top + cr.height / 2;
+      var dot = document.createElement("span");
+      dot.className = "fly-dot"; dot.textContent = letter;
+      dot.style.left = (x0 - 17) + "px"; dot.style.top = (y0 - 17) + "px";
+      cartStage.appendChild(dot);
+      var anim = dot.animate([
+        { transform: "translate(0,0) scale(1)", opacity: 1 },
+        { transform: "translate(" + ((x1 - x0) * .55) + "px," + ((y1 - y0) - 90) + "px) scale(.85)", opacity: 1, offset: .55 },
+        { transform: "translate(" + (x1 - x0) + "px," + (y1 - y0) + "px) scale(.35)", opacity: .7 }
+      ], { duration: 720, easing: "cubic-bezier(.3,.7,.4,1)" });
+      anim.onfinish = function(){ dot.remove(); cartLand(name, price); };
+    });
+  });
+
+  /* ---------- 25 pricing toggle ---------- */
+  var ptSwitch = $("ptSwitch"), ptSave = $("ptSave"), ptHint = $("ptHint");
+  var yearly = false;
+  function animatePrice(el, to){
+    var from = Number(el.textContent) || 0, start = null, dur = reduced ? 1 : 560;
+    function frame(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  ptSwitch.addEventListener("click", function(){
+    yearly = !yearly;
+    ptSwitch.setAttribute("aria-checked", String(yearly));
+    ptSwitch.setAttribute("aria-label", yearly ? "Show monthly pricing (example)" : "Show yearly pricing (example)");
+    $("ptMonthly").classList.toggle("on", !yearly);
+    $("ptYearly").classList.toggle("on", yearly);
+    ptSave.classList.toggle("show", yearly);
+    document.querySelectorAll(".tier-num").forEach(function(el){
+      animatePrice(el, Number(el.getAttribute(yearly ? "data-yearly" : "data-monthly")));
+    });
+    document.querySelectorAll(".tier-per-label").forEach(function(el){
+      el.textContent = yearly ? "/ year" : "/ month";
+    });
+    ptHint.textContent = yearly
+      ? "Yearly = 10 monthly payments, so two months free (example)."
+      : "Example prices — flip the switch";
+  });
+
+  /* ---------- 26 scroll reveal ---------- */
+  var revealBox = $("revealBox");
+  var rvItems = revealBox.querySelectorAll(".rv-item");
+  function rvCheck(){
+    var box = revealBox.getBoundingClientRect();
+    rvItems.forEach(function(item){
+      var r = item.getBoundingClientRect();
+      if (r.top < box.bottom - 24 && r.bottom > box.top) item.classList.add("shown");
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var rvIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) en.target.classList.add("shown"); });
+    }, { root: revealBox, threshold: .3 });
+    rvItems.forEach(function(item){ rvIO.observe(item); });
+  } else { rvCheck(); }
+  $("revealReplay").addEventListener("click", function(){
+    rvItems.forEach(function(item){ item.classList.remove("shown"); });
+    revealBox.scrollTop = 0;
+    setTimeout(rvCheck, reduced ? 30 : 380);
+  });
+
+  /* ---------- 27 chat bubble ---------- */
+  var chatBubble = $("chatBubble"), chatPanel = $("chatPanel"), chatMsgs = $("chatMsgs");
+  var chatStarted = false, chatBusy = false;
+  function chatAdd(text, who){
+    var msg = document.createElement("div");
+    msg.className = "chat-msg " + who;
+    msg.textContent = text;
+    chatMsgs.appendChild(msg);
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    return msg;
+  }
+  chatBubble.addEventListener("click", function(){
+    chatPanel.classList.add("open");
+    chatBubble.hidden = true;
+    chatBubble.setAttribute("aria-expanded", "true");
+    if (!chatStarted) {
+      chatStarted = true;
+      chatAdd("Hi there! Questions about hours, prices, or booking? Tap one below.", "them");
+    }
+    $("chatClose").focus();
+  });
+  $("chatClose").addEventListener("click", function(){
+    chatPanel.classList.remove("open");
+    chatBubble.hidden = false;
+    chatBubble.setAttribute("aria-expanded", "false");
+    chatBubble.style.animation = "none"; void chatBubble.offsetWidth; chatBubble.style.animation = "";
+    chatBubble.focus();
+  });
+  document.querySelectorAll(".chat-chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      if (chatBusy) return;
+      chatBusy = true;
+      chatAdd(chip.getAttribute("data-q"), "me");
+      var typing = document.createElement("div");
+      typing.className = "chat-msg them chat-typing";
+      typing.innerHTML = "<i></i><i></i><i></i>";
+      setTimeout(function(){
+        chatMsgs.appendChild(typing);
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      }, reduced ? 30 : 280);
+      setTimeout(function(){
+        typing.remove();
+        chatAdd(chip.getAttribute("data-a"), "them");
+        chatBusy = false;
+      }, reduced ? 120 : 1150);
+    });
+  });
 })();
+</script>
+<script>
+/* ============================================================
+   HOLIDAY THEME — TEMPORARY (added Dec 2026, remove after Christmas)
+   Delete this whole script block, the HOLIDAY CSS block, the
+   class="holiday" on <body>, and the .holiday-garland div.
+   ============================================================ */
+(function(){
+  "use strict";
+  if (!document.body.classList.contains("holiday")) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var colors = ["#d93a42", "#12805c", "#FFD60A", "#7fc7ef"];
+
+  /* garland of lights across the top */
+  var garland = document.querySelector(".holiday-garland");
+  function buildGarland(){
+    if (!garland) return;
+    var w = Math.max(320, garland.clientWidth || window.innerWidth);
+    var swag = 260, sag = 36, top = 2, parts = [], bulbIndex = 0;
+    for (var x = -swag / 2; x < w + swag; x += swag) {
+      var x0 = x, x1 = x + swag, cx = x + swag / 2, cy = top + sag * 2;
+      parts.push('<path class="wire" d="M' + x0 + " " + top + " Q" + cx + " " + cy + " " + x1 + " " + top + '"/>');
+      for (var i = 1; i < 8; i++) {
+        var t = i / 8, mt = 1 - t;
+        var bx = mt * mt * x0 + 2 * mt * t * cx + t * t * x1;
+        var by = mt * mt * top + 2 * mt * t * cy + t * t * top;
+        var color = colors[bulbIndex % colors.length];
+        parts.push('<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + bx.toFixed(1) + '" y2="' + (by + 7).toFixed(1) + '" stroke="rgba(13,38,68,.5)" stroke-width="2"/>');
+        parts.push('<circle class="bulb" cx="' + bx.toFixed(1) + '" cy="' + (by + 13).toFixed(1) + '" r="5.5" fill="' + color + '" style="animation-delay:' + ((bulbIndex % 7) * 0.27).toFixed(2) + 's;filter:drop-shadow(0 0 5px ' + color + ')"/>');
+        bulbIndex++;
+      }
+    }
+    garland.innerHTML = '<svg viewBox="0 0 ' + w + ' 66" preserveAspectRatio="none" aria-hidden="true">' + parts.join("") + "</svg>";
+  }
+  buildGarland();
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(buildGarland, 180);
+  });
+
+  /* holiday chip in the hero */
+  var lede = document.querySelector(".lede");
+  if (lede) {
+    var chip = document.createElement("span");
+    chip.className = "holiday-chip";
+    chip.innerHTML = '<span class="holly" aria-hidden="true"><i></i></span>Happy holidays from Scanista — the page is dressed up for the season.';
+    lede.insertAdjacentElement("afterend", chip);
+  }
+
+  /* string of lights in the closing panel */
+  var closing = document.querySelector(".closing");
+  if (closing) {
+    var row = document.createElement("div");
+    row.className = "holiday-lights";
+    row.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 9; i++) {
+      var dot = document.createElement("i");
+      dot.style.background = colors[i % colors.length];
+      dot.style.boxShadow = "0 0 10px " + colors[i % colors.length];
+      dot.style.animationDelay = (i * 0.21) + "s";
+      row.appendChild(dot);
+    }
+    closing.insertBefore(row, closing.firstChild);
+  }
+
+  /* snowfall */
+  if (reduced) return;
+  var canvas = document.createElement("canvas");
+  canvas.className = "holiday-snow";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext("2d");
+  var flakes = [], W = 0, H = 0, raf = null;
+  function sizeCanvas(){
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W; canvas.height = H;
+    var count = Math.min(90, Math.max(35, Math.floor(W / 14)));
+    flakes = [];
+    for (var i = 0; i < count; i++) {
+      flakes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 1.2 + Math.random() * 2.6,
+        speed: .35 + Math.random() * .85,
+        drift: Math.random() * Math.PI * 2,
+        driftSpeed: .004 + Math.random() * .01,
+        opacity: .35 + Math.random() * .55
+      });
+    }
+  }
+  function frame(){
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#ffffff";
+    flakes.forEach(function(f){
+      f.y += f.speed;
+      f.drift += f.driftSpeed;
+      f.x += Math.sin(f.drift) * .45;
+      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+      if (f.x > W + 6) f.x = -6;
+      if (f.x < -6) f.x = W + 6;
+      ctx.globalAlpha = f.opacity;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  sizeCanvas();
+  frame();
+  window.addEventListener("resize", sizeCanvas);
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+    else if (!raf) frame();
+  });
+})();
+/* ============ end HOLIDAY THEME ============ */
 </script>
 </body>
 </html>
