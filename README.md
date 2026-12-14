@@ -1,8 +1,10 @@
 # Micro-interactions Demo
 
-A tappable demo page of 16 website micro-interactions, styled in Scanista's cloud/sky blue with navy and yellow.
+A tappable demo page of 27 website micro-interactions, styled in Scanista's cloud/sky blue with navy and yellow.
 
 Each animation is labeled with where a local business would use it — booking confirmations, form feedback, reviews and social proof, menus and browsing.
+
+Live: https://iambemc.github.io/micro-interactions-demo/
 
 ## Demos included
 
@@ -22,6 +24,17 @@ Each animation is labeled with where a local business would use it — booking c
 - Toast popup
 - Like button
 - Checkbox check
+- QR scan demo (real scannable QR)
+- Booking flow
+- Before/after slider
+- Star-rating tap
+- Sticky call bar
+- Menu accordion
+- Countdown timer
+- Add-to-cart fly
+- Pricing toggle
+- Scroll reveal
+- Chat bubble pop
 
 Example counts and menu items on the page are examples only.
 
